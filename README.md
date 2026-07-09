@@ -1,6 +1,6 @@
 <div align="center">
   <h1>✋ Hand Sign Detection with Real-Time Video Calling (ISL) 🎥</h1>
-  <p><strong>A Real-Time Computer Vision & Communication Platform for Indian Sign Language (ISL)</strong></p>
+  <p><strong>A Computer Vision & WebRTC Communication Platform for Indian Sign Language (ISL)</strong></p>
 
   <p>
     <a href="https://github.com/neharaj123346/Hand-sign-detection-integrated-with-Video-calling-platform"><img src="https://img.shields.io/badge/Language-Python-blue?style=for-the-badge&logo=python" alt="Language" /></a>
@@ -11,58 +11,79 @@
 
 ---
 
-### 🌟 Breaking Communication Barriers!
-Welcome to a world where technology bridges the gap! 🤝 This project introduces a real-time **Hand Sign Detection and Communication System** based on **Indian Sign Language (ISL)**, seamlessly integrated with a live video calling platform powered by **Agora AI SDK** and **MediaPipe**.
+## 📌 Table of Contents
+* [Overview & Problem Statement](#-overview--problem-statement)
+* [System Architecture](#-system-architecture)
+* [Key Features](#-key-features)
+* [Tech Stack & Technologies Used](#-tech-stack--technologies-used)
+* [Installation & Config](#-installation--config)
+* [Running the App](#-running-the-app)
+* [Dataset & Neural Network Model](#-dataset--neural-network-model)
+* [Use Case & Future Scope](#-use-case--future-scope)
+* [Authors](#-authors)
+* [License](#-license)
 
 ---
 
 ## 🔍 Overview & Problem Statement
 
-For deaf and mute individuals, virtual communication is often difficult due to the lack of real-time translation tools on standard video calling platforms. 
+Sign language is a visual language essential for communication, but most modern video calling platforms lack automated translation tools. 
 
-This project solves this accessibility challenge by:
-1. Capturing video streams via a standard webcam.
-2. Normalizing hand landmark points using **MediaPipe**.
-3. Classifying gestures using a trained Deep Learning model.
-4. Converting classified gestures to **real-time text overlay** on the video call stream.
-
----
-
-## ✨ Key Features
-* 📷 **Real-Time Hand Tracking:** Employs Google MediaPipe for high-precision hand landmark mapping.
-* 🧠 **Deep Learning Classifier:** Custom gesture classification model trained on ISL gestures (achieving **82% accuracy**).
-* 📞 **Agora AI Video Integration:** Integrated directly into a custom video calling app.
-* 🗣️ **Instant Translation:** Sign gestures are converted to text and displayed without latency.
-* ♿ **Accessibility First:** Built to create inclusive web spaces for deaf and mute individuals.
+This project bridges the gap for **deaf and mute individuals** by implementing a real-time **Indian Sign Language (ISL)** hand gesture translation system and embedding it directly into a live, low-latency video streaming environment powered by **Agora AI**.
 
 ---
 
 ## 🏗️ System Architecture
 
 ```
-Webcam Stream ──> MediaPipe (Hand Detection) ──> TensorFlow/Keras Model (Classification)
-                                                              │
-                                                              ▼
-                                               Agora WebRTC Video Call Overlay
+                                +-------------------+
+                                |   Webcam Input    |
+                                +---------+---------+
+                                          |
+                                          v
+                                +---------+---------+
+                                |  MediaPipe Hand   |
+                                |   Landmarking     |
+                                +---------+---------+
+                                          |
+                                          v
+                                +---------+---------+
+                                | TensorFlow Model  |
+                                |  Classification   |
+                                +---------+---------+
+                                          |
+                                          v
+                                +---------+---------+
+                                | Live Agora Video  |
+                                |  Channel Overlay  |
+                                +-------------------+
 ```
+
+---
+
+## ✨ Key Features
+* 📷 **Real-Time Hand Tracking:** Leverages Google MediaPipe to map hand landmarks across frame feeds.
+* 🧠 **Neural Sign Translation:** Integrates a deep-learning classifier that maps landmark coordinates to letters/words at **82% accuracy**.
+* 🗣️ **Live Text Overlay:** Embeds the translated text directly onto the active video calling feed without lag.
+* ⚡ **Integrated Agora Calling:** Built-in connection capabilities for multi-user channels.
 
 ---
 
 ## 🛠️ Tech Stack & Technologies Used
 
-### 💻 Software & Packages
-* **Languages:** Python
-* **Libraries:** OpenCV, Google MediaPipe, NumPy, TensorFlow / Keras
-* **WebRTC SDK:** Agora AI Video Calling SDK
-* **Frontend/UI:** Streamlit / Tkinter (depending on app configuration)
+### 💻 Software Specs
+* **Languages:** Python (v3.9+)
+* **Libraries:** OpenCV, Google MediaPipe, NumPy, TensorFlow, Keras
+* **Communication:** Agora WebRTC SDK
+* **Utilities:** Serialization and Serial IO helpers
 
-### ⚙️ Hardware
+### ⚙️ Hardware Specs
 * Standard PC/Laptop with a webcam.
-* Active internet connection for Agora video server syncing.
+* Network access to link with Agora WebRTC servers.
 
 ---
 
-## 🚀 Getting Started & Installation
+## 📥 Installation & Config
 
 ### 1️⃣ Clone the Repository
 ```bash
@@ -75,44 +96,55 @@ cd Hand-sign-detection-integrated-with-Video-calling-platform
 pip install -r requirements.txt
 ```
 
-### 3️⃣ Agora AI Setup
-* Create a free developer account on [Agora.io](https://www.agora.io).
-* Create a project and fetch your **App ID** and **Temporary Token**.
-* Configure the values inside `agora_call.py` (or your local config file):
-  ```python
-  APP_ID = "your_app_id"
-  TOKEN = "your_token"
-  CHANNEL_NAME = "isl_communication"
-  ```
-
-### 4️⃣ Run the Applications
-* Run the gesture detection module:
-  ```bash
-  python detect.py
-  ```
-* Launch the integrated video calling system:
-  ```bash
-  python agora_call.py
-  ```
+### 3️⃣ Setup Agora API Credentials
+1. Register on [Agora.io](https://www.agora.io) and create a developer project.
+2. Edit the channel configs in `agora_call.py`:
+   ```python
+   APP_ID = "YOUR_AGORA_APP_ID"
+   TOKEN = "YOUR_TEMPORARY_TOKEN"
+   CHANNEL_NAME = "isl_translation_channel"
+   ```
 
 ---
 
-## 🔮 Future Improvements
-* 🔊 **Text-to-Speech Integration:** Add audio output to speak out the translated gestures.
-* 📝 **Full Sentence Construction:** Implement NLP techniques to build grammatically correct sentences from sequence gestures.
-* 📱 **Mobile App Development:** Port the application to Flutter/React Native for mobile devices.
-* 🤖 **Edge Deployment:** Deploy on Raspberry Pi / NVIDIA Jetson for stand-alone portable setups.
+## 🏃‍♂️ Running the App
+
+Run both modules concurrently to use the hand sign translation over video calls:
+
+### Start Gesture Tracking
+```bash
+python detect.py
+```
+
+### Start Video Call Session
+```bash
+python agora_call.py
+```
+
+---
+
+## 📊 Dataset & Neural Network Model
+* **Data Source:** Custom-curated dataset containing normalized coordinates of Indian Sign Language (ISL) hand shapes.
+* **Architecture:** Multi-layered Artificial Neural Network (ANN) that processes 21 landmark points (x, y, z dimensions).
+* **Performance:** Evaluated at a **82% inference accuracy** with low latency.
+
+---
+
+## 🎯 Use Case & Future Scope
+* **Accessible Conferencing:** Aids remote learning and work meetings for deaf/mute team members.
+* **Audio Synthesis:** Future plans include text-to-speech engine integration for vocalized outputs.
+* **Sentence Translation:** Upgrading the classifier from letter gestures to continuous phrase sequence recognition (using LSTMs/Transformers).
 
 ---
 
 ## ✍️ Authors
-* **Neha Raj** - Lead Developer & Computer Vision Engineer
-* **Ashwin Suresh** - Project Collaborator & WebRTC Integrator
+* **Neha Raj** - Lead Project Architect
+* **Ashwin Suresh** - Project Collaborator
 
 ---
 
 ## 📜 License
-This project is for academic and research purposes.
+This project is for educational and research purposes.
 
 ---
 
